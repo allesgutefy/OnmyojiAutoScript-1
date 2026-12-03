@@ -546,12 +546,19 @@ class GeneralInvite(BaseTask, GeneralInviteAssets):
             # 有可能是挑战失败的
             if self.appear(self.I_UI_CHECK) or self.appear(self.I_UI_UNCHECK):
                 logger.info('Click default invite')
-                while 1:
+                # 只确保勾上一次就放行，不再反复判断勾选状态，避免漏检误点导致二次勾选
+                clicked = False
+                for _ in range(3):
                     self.screenshot()
                     if self.appear(self.I_UI_CHECK):
                         break
-                    if self.appear_then_click(self.I_UI_UNCHECK, interval=3):
+                    if not clicked and self.appear(self.I_UI_UNCHECK):
+                        self.click(self.I_UI_UNCHECK)
+                        clicked = True
+                        sleep(0.5)
                         continue
+                    # 已点过一次则不重复点击，等它翻转为已勾选后直接放行
+                    sleep(0.5)
         # 点击确认
         while 1:
             self.screenshot()
