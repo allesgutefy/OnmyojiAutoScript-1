@@ -330,7 +330,7 @@ class ScriptTask(StateMachine, GameUi, Battle, BaseActivity, SwitchSoul, Activit
             self.screenshot()
             self.put_status()
             # --------------------------------------------------------------
-            if not self.ocr_appear(self.O_FIRE):
+            if not self.appear(self.I_FIRE):
                 self.appear_then_click(self.I_CHECK_BATTLE_BOSS, interval=4)
                 continue
 
@@ -360,7 +360,7 @@ class ScriptTask(StateMachine, GameUi, Battle, BaseActivity, SwitchSoul, Activit
                     self.appear_then_click(self.I_UI_CONFIRM, interval=1) ):
                 continue
             if (self.appear(self.I_CHECK_BATTLE_MAIN, interval=1) or self.appear(self.I_CHECK_BATTLE_BOSS, interval=1)) \
-                    and  self.ocr_appear_click(self.O_FIRE, interval=2):
+                    and  self.appear_then_click(self.I_FIRE, interval=2):
                 click_times += 1
                 logger.info(f'Try click fire, remain times[{max_times - click_times}]')
                 continue
