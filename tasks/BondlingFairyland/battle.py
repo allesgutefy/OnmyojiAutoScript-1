@@ -4,6 +4,7 @@
 from datetime import timedelta, datetime
 
 import random
+import time
 
 from module.server.i18n import I18n
 from tasks.BondlingFairyland.config import BondlingMode
@@ -90,6 +91,9 @@ class BondlingBattle(GeneralBattle, BondlingFairylandAssets):
             # 如果领奖励
             if self.appear(self.I_REWARD, threshold=0.6):
                 break
+            # 队员端新版结算画面：标题为「结束」（原为胜利/失败），点击位置不变；优先识别，避免入场动画期间被旧版按钮误触发
+            if self.appear_then_click(self.I_BATTLE_END, threshold=0.7, interval=1):
+                continue
             if self.appear_then_click(self.I_WIN, threshold=0.6):
                 continue
             if self.appear_then_click(self.I_BATTLE_SUCCESS, threshold=0.6, interval=1):
@@ -105,21 +109,33 @@ class BondlingBattle(GeneralBattle, BondlingFairylandAssets):
             logger.info("Catch success")
         else:
             logger.info("Catch failure")
+        no_popup_since = time.time()
         while 1:
             self.screenshot()
             # 如果出现领奖励
             action_click = random.choice([self.C_REWARD_1, self.C_REWARD_2, self.C_REWARD_3])
             if self.appear_then_click(self.I_REWARD, action=action_click, interval=1.5):
+                no_popup_since = time.time()
+                continue
+            # 队员端新版结算画面：标题为「结束」（原为胜利/失败），点击位置不变；优先识别，避免入场动画期间被旧版按钮误触发
+            if self.appear_then_click(self.I_BATTLE_END, threshold=0.7, interval=1):
+                no_popup_since = time.time()
                 continue
             if self.appear_then_click(self.I_WIN, threshold=0.6):
+                no_popup_since = time.time()
                 continue
             if self.appear_then_click(self.I_BATTLE_SUCCESS, threshold=0.6, interval=1):
+                no_popup_since = time.time()
                 continue
             if self.appear_then_click(self.I_BATTLE_FAIL_ABANDON, interval=1):
+                no_popup_since = time.time()
                 continue
             if self.appear_then_click(self.I_BATTLE_FAIL, threshold=0.6, interval=1):
+                no_popup_since = time.time()
                 continue
-            if not self.appear(self.I_REWARD):
-                break
+            # 连续3秒无任何弹窗才判定收完，兼容「结束」入场动画
+            if not self.appear(self.I_REWARD) and not self.appear(self.I_BATTLE_END, threshold=0.7):
+                if time.time() - no_popup_since >= 3:
+                    break
         logger.info("Get reward")
         return win

@@ -90,8 +90,6 @@ class BondlingFairylandAssets:
 	I_BF_LOCAL_4_NONE = RuleImage(roi_front=(911,488,26,25), roi_back=(899,468,53,56), threshold=0.8, method="Template matching", file="./tasks/BondlingFairyland/bf/bf_bf_local_4_none.png")
 	# 镇墓兽 
 	I_BF_LOCAL_5_TOMB_GUARD = RuleImage(roi_front=(1039,487,31,31), roi_back=(1026,481,56,51), threshold=0.8, method="Template matching", file="./tasks/BondlingFairyland/bf/bf_bf_local_5_tomb_guard.png")
-	# 稍后集结 
-	I_RALLY_LATER = RuleImage(roi_front=(403,592,176,53), roi_back=(367,574,254,88), threshold=0.8, method="Template matching", file="./tasks/BondlingFairyland/bf/bf_rally_later.png")
 
 
 	# Image Rule Assets
@@ -115,6 +113,8 @@ class BondlingFairylandAssets:
 	I_BATTLE_SUCCESS = RuleImage(roi_front=(651,203,70,81), roi_back=(651,203,70,81), threshold=0.8, method="Template matching", file="./tasks/BondlingFairyland/capture/battle_success.png")
 	# 再次结契 
 	I_CAP_AGAIN = RuleImage(roi_front=(730,598,113,53), roi_back=(693,572,176,99), threshold=0.8, method="Template matching", file="./tasks/BondlingFairyland/capture/capture_cap_again.png")
+	# 队员端结算标题「结束」（原为胜利/失败，点击位置不变） 
+	I_BATTLE_END = RuleImage(roi_front=(640,55,345,180), roi_back=(555,10,520,290), threshold=0.8, method="Template matching", file="./tasks/BondlingFairyland/capture/battle_end.png")
 
 
 	# Image Rule Assets
