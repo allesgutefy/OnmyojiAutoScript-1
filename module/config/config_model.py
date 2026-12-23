@@ -60,6 +60,7 @@ from tasks.FrogBoss.config import FrogBoss
 from tasks.FloatParade.config import FloatParade
 from tasks.Quiz.config import Quiz
 from tasks.KittyShop.config import KittyShop
+from tasks.MeowTheater.config import MeowTheater
 from tasks.DyeTrials.config import DyeTrials
 from tasks.BudokaiTournament.config import BudokaiTournament
 # ----------------------------------------------------------------------------------------------------------------------
@@ -126,6 +127,7 @@ class ConfigModel(ConfigBase):
     float_parade: FloatParade = Field(default_factory=FloatParade)
     quiz: Quiz = Field(default_factory=Quiz)
     kitty_shop: KittyShop = Field(default_factory=KittyShop)
+    meow_theater: MeowTheater = Field(default_factory=MeowTheater)
     dye_trials: DyeTrials = Field(default_factory=DyeTrials)
 
     # 这些是肝帝专属
