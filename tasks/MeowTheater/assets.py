@@ -21,8 +21,8 @@ class MeowTheaterAssets:
     I_ARENA = RuleImage(
         roi_front=(878, 262, 90, 215), roi_back=(830, 220, 190, 300),
         threshold=0.8, method="Template matching", file="./tasks/MeowTheater/as/as_arena.png")
-    # 演出奖励按钮（右下角）
-    I_REWARD = RuleImage(
+    # 演出奖励按钮（右下角）；改名 I_MEOW_REWARD 避免与 GeneralBattleAssets.I_REWARD 撞名
+    I_MEOW_REWARD = RuleImage(
         roi_front=(1165, 612, 110, 100), roi_back=(1120, 580, 158, 139),
         threshold=0.8, method="Template matching", file="./tasks/MeowTheater/as/as_reward.png")
 

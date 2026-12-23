@@ -1,5 +1,7 @@
 # This Python file uses the following encoding: utf-8
 # 喵喵剧场（限时活动）：巡回演出挑战 + 奖励领取
+from time import sleep
+
 from module.base.timer import Timer
 from module.exception import TaskEnd
 from module.logger import logger
@@ -33,6 +35,12 @@ class ScriptTask(GameUi, Battle, BaseActivity, MeowTheaterAssets):
             logger.info(f'MeowTheater challenge {i + 1}/{attempts}')
             if not self.start_battle():
                 logger.warning('Cannot enter battle, stop challenge loop')
+                if self.is_in_battle():
+                    logger.info('Battle seems in progress, wait it finish')
+                    strategies, options = self.loadout_from_config(self.get_general_battle_conf())
+                    options['completion'].check_imgs = [self.I_CHALLENGE]
+                    with battle_wait_strategy(**strategies), battle_wait_options(**options):
+                        self.battle_wait()
                 break
             if self.battle_run():
                 win_count += 1
@@ -41,7 +49,7 @@ class ScriptTask(GameUi, Battle, BaseActivity, MeowTheaterAssets):
         self.claim_reward(self.I_IDLE_REWARD, '挂机奖励')
         # 回活动主界面，领取演出奖励
         self.ui_click(self.I_UI_BACK_YELLOW, stop=self.I_CHECK, interval=2, timeout=20)
-        self.claim_reward(self.I_REWARD, '演出奖励')
+        self.claim_reward(self.I_MEOW_REWARD, '演出奖励')
         self.set_next_run(task='MeowTheater', finish=True, success=True)
         raise TaskEnd('MeowTheater')
 
@@ -50,8 +58,8 @@ class ScriptTask(GameUi, Battle, BaseActivity, MeowTheaterAssets):
 
     def start_battle(self) -> bool:
         """点击挑战并等待进入战斗"""
-        click_times, max_times = 0, 5
-        timer = Timer(60)
+        click_times, max_times = 0, 10
+        timer = Timer(90)
         timer.start()
         while 1:
             self.screenshot()
@@ -65,6 +73,7 @@ class ScriptTask(GameUi, Battle, BaseActivity, MeowTheaterAssets):
             if self.appear(self.I_CHALLENGE, interval=1) and self.appear_then_click(self.I_CHALLENGE, interval=2):
                 click_times += 1
                 logger.info(f'Click challenge, remain times[{max_times - click_times}]')
+                sleep(2)
 
     def battle_run(self) -> bool:
         """运行战斗，完成后回到巡回演出界面"""
