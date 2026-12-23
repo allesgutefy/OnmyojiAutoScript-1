@@ -36,6 +36,14 @@ class MeowTheaterAssets:
         roi_front=(1054, 76, 76, 64), roi_back=(1010, 40, 150, 140),
         threshold=0.8, method="Template matching", file="./tasks/MeowTheater/as/as_shop_close.png")
 
+    # ===== 里程碑弹窗（放置收益提升等，点击空白处关闭）=====
+    # 界面校验：标题"放置收益提升"
+    I_MS_CHECK = RuleImage(
+        roi_front=(530, 183, 415, 86), roi_back=(480, 150, 520, 150),
+        threshold=0.8, method="Template matching", file="./tasks/MeowTheater/as/as_ms_check.png")
+    # 空白点击位（底部空白区，用于"点击空白处关闭"类弹窗）
+    C_BLANK = RuleClick(roi_front=(300, 665, 680, 45), roi_back=(300, 665, 680, 45))
+
     # ===== 巡回演出战斗界面（素材取自 12.23 战斗界面截图）=====
     # 界面校验：左上角标题（巡回演出内层）
     I_TOUR_IN = RuleImage(

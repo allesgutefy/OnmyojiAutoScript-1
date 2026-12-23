@@ -70,6 +70,9 @@ class ScriptTask(GameUi, Battle, BaseActivity, MeowTheaterAssets):
             if self.appear(self.I_SHOP_CHECK) or self.appear(self.I_SHOP_CLOSE):
                 self.close_shop()
                 continue
+            if self.appear(self.I_MS_CHECK):
+                self.close_milestone()
+                continue
             if (self.appear_then_click(self.I_UI_CONFIRM_SAMLL, interval=1) or
                     self.appear_then_click(self.I_UI_CONFIRM, interval=1)):
                 continue
@@ -90,6 +93,7 @@ class ScriptTask(GameUi, Battle, BaseActivity, MeowTheaterAssets):
         """点击奖励按钮并处理领取弹窗"""
         logger.info(f'Claim {name}')
         self.close_shop()
+        self.close_milestone()
         if not self.appear_then_click(button, interval=2):
             logger.warning(f'{name} button not found')
             return
@@ -119,6 +123,20 @@ class ScriptTask(GameUi, Battle, BaseActivity, MeowTheaterAssets):
                 return
             logger.info('Close shop popup')
             self.appear_then_click(self.I_SHOP_CLOSE, interval=2)
+
+    def close_milestone(self) -> None:
+        """关闭里程碑弹窗（放置收益提升等，点击空白处关闭）"""
+        timer = Timer(15)
+        timer.start()
+        while 1:
+            self.screenshot()
+            if not self.appear(self.I_MS_CHECK):
+                return
+            if timer.reached():
+                logger.warning('Milestone popup close timeout')
+                return
+            logger.info('Close milestone popup')
+            self.click(self.C_BLANK, interval=1.5)
 
 
 if __name__ == '__main__':
