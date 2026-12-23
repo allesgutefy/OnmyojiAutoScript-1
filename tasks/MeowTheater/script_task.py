@@ -20,8 +20,8 @@ class ScriptTask(GameUi, Battle, BaseActivity, MeowTheaterAssets):
         config = self.config.meow_theater.meow_theater_config
         attempts = config.meow_attempts
         logger.hr('MeowTheater', level=1)
-        self.ui_get_current_page()
-        self.ui_goto(page_main)
+        self.get_current_page()
+        self.goto_page(page_main)
         # 进入活动主界面
         if not self.appear(self.I_CHECK):
             self.ui_click(self.I_ENTRY, stop=self.I_CHECK, interval=3, timeout=30)
