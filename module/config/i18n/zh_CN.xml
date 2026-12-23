@@ -747,12 +747,21 @@ Refresh：直接刷新，如果刷新操作进入CD，将标记为失败并退�
 <context>
     <name>Args</name>
 	<message><source>MeowTheaterConfig</source><translation>喵喵剧场</translation></message>
+	<message><source>meow_theater_config</source><translation>喵喵剧场</translation></message>
+	<message><source>Meow Theater Config</source><translation>喵喵剧场</translation></message>
 	<message><source>Meow Attempts</source><translation>演出场次数</translation></message>
+	<message><source>meow_attempts</source><translation>演出场次数</translation></message>
 	<message><source>meow_attempts_help</source><translation>喵喵剧场演出场次数，跑完自动领取奖励</translation></message>
 	<message><source>KittyShopConfig</source><translation>猫咪铺子</translation></message>
+	<message><source>kitty_shop_config</source><translation>猫咪铺子</translation></message>
+	<message><source>Kitty Shop Config</source><translation>猫咪铺子</translation></message>
 	<message><source>Kitty Attempts</source><translation>经营次数</translation></message>
+	<message><source>kitty_attempts</source><translation>经营次数</translation></message>
 	<message><source>kitty_attempts_help</source><translation>猫咪铺子经营次数</translation></message>
 	<message><source>Kitty Quit When Finished</source><translation>完成后退出</translation></message>
+	<message><source>kitty_quit_when_finished</source><translation>完成后退出</translation></message>
 	<message><source>kitty_quit_when_finished_help</source><translation>跑完设定次数后自动退出任务</translation></message>
+	<message><source>battle</source><translation>通用战斗</translation></message>
+	<message><source>Battle</source><translation>通用战斗</translation></message>
 </context>
 </TS>
