@@ -6,5 +6,6 @@ from module.atom.ocr import RuleOcr
 
 
 class MeowTheaterAssets:
-    # 占位：I_ENTRY / I_CHECK / I_START / I_REWARD 等素材待采集后补入
-    pass
+    # 主界面活动入口（粉色猫爪图标，右侧活动栏）
+    I_ENTRY = RuleImage(roi_front=(1175,210,100,80), roi_back=(1120,160,158,180), threshold=0.8, method="Template matching", file="./tasks/MeowTheater/as/as_meow_entry.png")
+    # I_CHECK / I_START / I_REWARD 待活动界面截图后补入
