@@ -180,6 +180,7 @@
 	<message><source>Activity Task</source><translation>限时活动</translation></message>
 	<message><source>ActivityShikigami</source><translation>当期式神爬塔</translation></message>
 	<message><source>MeowTheater</source><translation>喵喵剧场</translation></message>
+	<message><source>KittyShop</source><translation>猫咪铺子</translation></message>
 	<message><source>Liver Emperor Exclusive</source><translation>肝帝专属</translation></message>
 	<message><source>BondlingFairyland</source><translation>契灵之境</translation></message>
 	<message><source>Weekly Task</source><translation>每周任务</translation></message>
@@ -230,6 +231,7 @@
 	<message><source>Activity Task</source><translation>限时活动</translation></message>
 	<message><source>ActivityShikigami</source><translation>当期式神爬塔</translation></message>
 	<message><source>MeowTheater</source><translation>喵喵剧场</translation></message>
+	<message><source>KittyShop</source><translation>猫咪铺子</translation></message>
 	<message><source>Liver Emperor Exclusive</source><translation>肝帝专属</translation></message>
 	<message><source>BondlingFairyland</source><translation>契灵之境</translation></message>
 	<message><source>Weekly Task</source><translation>每周任务</translation></message>
@@ -741,5 +743,16 @@ Refresh：直接刷新，如果刷新操作进入CD，将标记为失败并退�
 	<message><source>Time Of Mystery</source><translation>强制设定出现神秘商店当天的执行时间</translation></message>
 	<message><source>time_of_mystery_help</source><translation>限定[00:00:01-23:30:00],这将使你无视掉调度器的Interval。保持默认'00:00:00'表示不使用</translation></message>
 	<message><source>TakoConfig</source><translation>石距加成</translation></message>
+</context>
+<context>
+    <name>Args</name>
+	<message><source>MeowTheaterConfig</source><translation>喵喵剧场</translation></message>
+	<message><source>Meow Attempts</source><translation>演出场次数</translation></message>
+	<message><source>meow_attempts_help</source><translation>喵喵剧场演出场次数，跑完自动领取奖励</translation></message>
+	<message><source>KittyShopConfig</source><translation>猫咪铺子</translation></message>
+	<message><source>Kitty Attempts</source><translation>经营次数</translation></message>
+	<message><source>kitty_attempts_help</source><translation>猫咪铺子经营次数</translation></message>
+	<message><source>Kitty Quit When Finished</source><translation>完成后退出</translation></message>
+	<message><source>kitty_quit_when_finished_help</source><translation>跑完设定次数后自动退出任务</translation></message>
 </context>
 </TS>

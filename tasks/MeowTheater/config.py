@@ -9,7 +9,7 @@ from tasks.Component.GeneralBattle.config_general_battle import GeneralBattleCon
 
 
 class MeowTheaterConfig(BaseModel):
-    meow_attempts: int = Field(default=1, description='喵喵剧场演出场次数，跑完自动领取奖励')
+    meow_attempts: int = Field(default=1, description='meow_attempts_help')
 
 
 class MeowTheater(ConfigBase):
