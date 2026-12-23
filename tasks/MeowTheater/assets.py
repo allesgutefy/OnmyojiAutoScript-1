@@ -26,4 +26,16 @@ class MeowTheaterAssets:
         roi_front=(1165, 612, 110, 100), roi_back=(1120, 580, 158, 139),
         threshold=0.8, method="Template matching", file="./tasks/MeowTheater/as/as_reward.png")
 
-    # ===== 战斗内层界面（TODO：待点击巡回演出后的战斗准备界面截图后补入）=====
+    # ===== 巡回演出战斗界面（素材取自 12.23 战斗界面截图）=====
+    # 界面校验：左上角标题（巡回演出内层）
+    I_TOUR_IN = RuleImage(
+        roi_front=(86, 4, 200, 52), roi_back=(40, 0, 300, 80),
+        threshold=0.8, method="Template matching", file="./tasks/MeowTheater/as/as_tour_in.png")
+    # 挑战按钮（右下角红框大按钮，点击消耗票*1）
+    I_CHALLENGE = RuleImage(
+        roi_front=(1125, 575, 145, 95), roi_back=(1080, 540, 198, 179),
+        threshold=0.8, method="Template matching", file="./tasks/MeowTheater/as/as_challenge.png")
+    # 挂机奖励按钮（左侧中部）
+    I_IDLE_REWARD = RuleImage(
+        roi_front=(24, 465, 92, 105), roi_back=(0, 430, 170, 189),
+        threshold=0.8, method="Template matching", file="./tasks/MeowTheater/as/as_idle_reward.png")

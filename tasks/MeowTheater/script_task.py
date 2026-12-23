@@ -1,24 +1,105 @@
 # This Python file uses the following encoding: utf-8
-# @author runhey
-# github https://github.com/runhey
+# 喵喵剧场（限时活动）：巡回演出挑战 + 奖励领取
+from module.base.timer import Timer
 from module.exception import TaskEnd
 from module.logger import logger
 
+from tasks.Component.GeneralBattle.battle_wait import battle_wait_strategy, battle_wait_options
+from tasks.Component.GeneralBattle.battle import Battle
+from tasks.Component.GeneralBattle import config_general_battle
+from tasks.Component.BaseActivity.base_activity import BaseActivity
 from tasks.GameUi.game_ui import GameUi
 from tasks.GameUi.page import page_main
+
 from tasks.MeowTheater.assets import MeowTheaterAssets
 
 
-class ScriptTask(GameUi, MeowTheaterAssets):
+class ScriptTask(GameUi, Battle, BaseActivity, MeowTheaterAssets):
 
     def run(self) -> None:
-        """
-        喵喵剧场：进入活动 -> 连续演出 -> 领取奖励 -> 退出
-        流程骨架；界面素材采集到位后补全识别与点击逻辑
-        """
-        logger.hr('Start MeowTheater', level=1)
-        self.goto_page(page_main)
-        # TODO: 素材到位后补全——进入喵喵剧场、执行演出、领奖、退出
-        logger.warning('喵喵剧场素材尚未采集，本次仅登记调度，流程待补全')
-        self.set_next_run(task='MeowTheater', success=True)
-        raise TaskEnd
+        config = self.config.meow_theater.meow_theater_config
+        attempts = config.meow_attempts
+        logger.hr('MeowTheater', level=1)
+        self.ui_get_current_page()
+        self.ui_goto(page_main)
+        # 进入活动主界面
+        if not self.appear(self.I_CHECK):
+            self.ui_click(self.I_ENTRY, stop=self.I_CHECK, interval=3, timeout=30)
+        # 进入巡回演出
+        self.ui_click(self.I_TOUR, stop=self.I_CHALLENGE, interval=3, timeout=30)
+        # 挑战循环
+        win_count = 0
+        for i in range(attempts):
+            logger.info(f'MeowTheater challenge {i + 1}/{attempts}')
+            if not self.start_battle():
+                logger.warning('Cannot enter battle, stop challenge loop')
+                break
+            if self.battle_run():
+                win_count += 1
+                logger.info(f'MeowTheater win count: {win_count}')
+        # 领取挂机奖励（巡回演出界面）
+        self.claim_reward(self.I_IDLE_REWARD, '挂机奖励')
+        # 回活动主界面，领取演出奖励
+        self.ui_click(self.I_UI_BACK_YELLOW, stop=self.I_CHECK, interval=2, timeout=20)
+        self.claim_reward(self.I_REWARD, '演出奖励')
+        self.set_next_run(task='MeowTheater', finish=True, success=True)
+        raise TaskEnd('MeowTheater')
+
+    def get_general_battle_conf(self) -> config_general_battle.GeneralBattleConfig:
+        return self.config.meow_theater.battle
+
+    def start_battle(self) -> bool:
+        """点击挑战并等待进入战斗"""
+        click_times, max_times = 0, 5
+        timer = Timer(60)
+        timer.start()
+        while 1:
+            self.screenshot()
+            if self.is_in_battle(False):
+                return True
+            if timer.reached() or click_times >= max_times:
+                return False
+            if (self.appear_then_click(self.I_UI_CONFIRM_SAMLL, interval=1) or
+                    self.appear_then_click(self.I_UI_CONFIRM, interval=1)):
+                continue
+            if self.appear(self.I_CHALLENGE, interval=1) and self.appear_then_click(self.I_CHALLENGE, interval=2):
+                click_times += 1
+                logger.info(f'Click challenge, remain times[{max_times - click_times}]')
+
+    def battle_run(self) -> bool:
+        """运行战斗，完成后回到巡回演出界面"""
+        strategies, options = self.loadout_from_config(self.get_general_battle_conf())
+        options['completion'].check_imgs = [self.I_CHALLENGE]
+        with battle_wait_strategy(**strategies), battle_wait_options(**options):
+            win = self.battle_wait()
+        return win
+
+    def claim_reward(self, button, name: str) -> None:
+        """点击奖励按钮并处理领取弹窗"""
+        logger.info(f'Claim {name}')
+        if not self.appear_then_click(button, interval=2):
+            logger.warning(f'{name} button not found')
+            return
+        timer = Timer(20)
+        timer.start()
+        while 1:
+            self.screenshot()
+            if self.appear(button):
+                return
+            if timer.reached():
+                logger.warning(f'{name} claim timeout')
+                return
+            if (self.appear_then_click(self.I_UI_CONFIRM_SAMLL, interval=1) or
+                    self.appear_then_click(self.I_UI_CONFIRM, interval=1)):
+                continue
+
+
+if __name__ == '__main__':
+    from module.config.config import Config
+    from module.device.device import Device
+
+    c = Config('oas1')
+    d = Device(c)
+    t = ScriptTask(c, d)
+
+    t.run()
