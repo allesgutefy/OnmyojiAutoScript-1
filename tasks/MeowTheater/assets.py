@@ -26,6 +26,16 @@ class MeowTheaterAssets:
         roi_front=(1165, 612, 110, 100), roi_back=(1120, 580, 158, 139),
         threshold=0.8, method="Template matching", file="./tasks/MeowTheater/as/as_reward.png")
 
+    # ===== 商店弹窗（战斗结算后偶发弹出，遮挡点击，需先关闭）=====
+    # 界面校验：顶部"商店"标题
+    I_SHOP_CHECK = RuleImage(
+        roi_front=(608, 74, 130, 64), roi_back=(550, 40, 250, 140),
+        threshold=0.8, method="Template matching", file="./tasks/MeowTheater/as/as_shop_check.png")
+    # 关闭按钮：右上角粉色发光叉号
+    I_SHOP_CLOSE = RuleImage(
+        roi_front=(1054, 76, 76, 64), roi_back=(1010, 40, 150, 140),
+        threshold=0.8, method="Template matching", file="./tasks/MeowTheater/as/as_shop_close.png")
+
     # ===== 巡回演出战斗界面（素材取自 12.23 战斗界面截图）=====
     # 界面校验：左上角标题（巡回演出内层）
     I_TOUR_IN = RuleImage(

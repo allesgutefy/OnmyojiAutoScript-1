@@ -67,6 +67,9 @@ class ScriptTask(GameUi, Battle, BaseActivity, MeowTheaterAssets):
                 return True
             if timer.reached() or click_times >= max_times:
                 return False
+            if self.appear(self.I_SHOP_CHECK) or self.appear(self.I_SHOP_CLOSE):
+                self.close_shop()
+                continue
             if (self.appear_then_click(self.I_UI_CONFIRM_SAMLL, interval=1) or
                     self.appear_then_click(self.I_UI_CONFIRM, interval=1)):
                 continue
@@ -86,6 +89,7 @@ class ScriptTask(GameUi, Battle, BaseActivity, MeowTheaterAssets):
     def claim_reward(self, button, name: str) -> None:
         """点击奖励按钮并处理领取弹窗"""
         logger.info(f'Claim {name}')
+        self.close_shop()
         if not self.appear_then_click(button, interval=2):
             logger.warning(f'{name} button not found')
             return
@@ -101,6 +105,20 @@ class ScriptTask(GameUi, Battle, BaseActivity, MeowTheaterAssets):
             if (self.appear_then_click(self.I_UI_CONFIRM_SAMLL, interval=1) or
                     self.appear_then_click(self.I_UI_CONFIRM, interval=1)):
                 continue
+
+    def close_shop(self) -> None:
+        """关闭商店弹窗（战斗结算后偶发弹出，会挡住点击）"""
+        timer = Timer(15)
+        timer.start()
+        while 1:
+            self.screenshot()
+            if not (self.appear(self.I_SHOP_CHECK) or self.appear(self.I_SHOP_CLOSE)):
+                return
+            if timer.reached():
+                logger.warning('Shop popup close timeout')
+                return
+            logger.info('Close shop popup')
+            self.appear_then_click(self.I_SHOP_CLOSE, interval=2)
 
 
 if __name__ == '__main__':
