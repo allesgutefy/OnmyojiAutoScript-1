@@ -45,7 +45,7 @@ class ScriptTask(GameUi, Battle, BaseActivity, FuLingBattleAssets):
             if self.battle_run():
                 win_count += 1
                 logger.info(f'FuLingBattle win count: {win_count}')
-        # TODO: 次数奖励领取方式待确认（自动发放/点击宝箱），确认后补全
+        # 次数宝箱无需处理（用户确认口径）
         self.set_next_run(task='FuLingBattle', finish=True, success=True)
         raise TaskEnd('FuLingBattle')
 

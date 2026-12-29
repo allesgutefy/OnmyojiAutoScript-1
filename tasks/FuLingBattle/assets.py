@@ -13,7 +13,7 @@ class FuLingBattleAssets:
     I_TAFA = RuleImage(roi_front=(993,299,31,147), roi_back=(950,250,120,250), threshold=0.8, method="Template matching", file="./tasks/FuLingBattle/as/as_fuling_taofa.png")
     # 契灵讨伐界面校验：左上角标题
     I_TAFA_IN = RuleImage(roi_front=(95,4,200,58), roi_back=(40,0,280,80), threshold=0.8, method="Template matching", file="./tasks/FuLingBattle/as/as_fuling_taofa_in.png")
-    # 挑战按钮（右下角，标注x30，消耗口径待确认）
+    # 挑战按钮（右下角，标注x30为体力消耗，无需处理）
     I_CHALLENGE = RuleImage(roi_front=(1149,583,81,68), roi_back=(1100,540,179,139), threshold=0.8, method="Template matching", file="./tasks/FuLingBattle/as/as_fuling_challenge.png")
     # 空白点击位（用于"点击空白处关闭"类弹窗）
     C_BLANK = RuleClick(roi_front=(300,665,680,45), roi_back=(300,665,680,45))
