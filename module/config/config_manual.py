@@ -19,7 +19,7 @@ class ConfigManual:
         > Pets > TalismanPass > Delegation > Hyakkiyakou
         > Secret > WeeklyTrifles > MysteryShop > Duel > FindJade
         > TrueOrochi > RichMan
-        > MetaDemon > FrogBoss > FloatParade > Quiz > KittyShop > MeowTheater > DyeTrials > MemoryScrolls
+        > MetaDemon > FrogBoss > FloatParade > Quiz > KittyShop > MeowTheater > FuLingBattle > DyeTrials > MemoryScrolls
         """
 
     DEVICE_OVER_HTTP = False

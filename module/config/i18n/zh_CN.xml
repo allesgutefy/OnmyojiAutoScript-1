@@ -180,6 +180,7 @@
 	<message><source>Activity Task</source><translation>限时活动</translation></message>
 	<message><source>ActivityShikigami</source><translation>当期式神爬塔</translation></message>
 	<message><source>MeowTheater</source><translation>喵喵剧场</translation></message>
+	<message><source>FuLingBattle</source><translation>赴灵征战</translation></message>
 	<message><source>KittyShop</source><translation>猫咪铺子</translation></message>
 	<message><source>Liver Emperor Exclusive</source><translation>肝帝专属</translation></message>
 	<message><source>BondlingFairyland</source><translation>契灵之境</translation></message>
@@ -231,6 +232,7 @@
 	<message><source>Activity Task</source><translation>限时活动</translation></message>
 	<message><source>ActivityShikigami</source><translation>当期式神爬塔</translation></message>
 	<message><source>MeowTheater</source><translation>喵喵剧场</translation></message>
+	<message><source>FuLingBattle</source><translation>赴灵征战</translation></message>
 	<message><source>KittyShop</source><translation>猫咪铺子</translation></message>
 	<message><source>Liver Emperor Exclusive</source><translation>肝帝专属</translation></message>
 	<message><source>BondlingFairyland</source><translation>契灵之境</translation></message>
@@ -747,11 +749,16 @@ Refresh：直接刷新，如果刷新操作进入CD，将标记为失败并退�
 <context>
     <name>Args</name>
 	<message><source>MeowTheaterConfig</source><translation>喵喵剧场</translation></message>
+	<message><source>FuLingBattleConfig</source><translation>赴灵征战</translation></message>
 	<message><source>meow_theater_config</source><translation>喵喵剧场</translation></message>
+	<message><source>fu_ling_battle_config</source><translation>赴灵征战</translation></message>
 	<message><source>Meow Theater Config</source><translation>喵喵剧场</translation></message>
 	<message><source>Meow Attempts</source><translation>演出场次数</translation></message>
 	<message><source>meow_attempts</source><translation>演出场次数</translation></message>
 	<message><source>meow_attempts_help</source><translation>喵喵剧场演出场次数，跑完自动领取奖励</translation></message>
+	<message><source>FuLing Attempts</source><translation>征战次数</translation></message>
+	<message><source>fu_ling_attempts</source><translation>征战次数</translation></message>
+	<message><source>fu_ling_attempts_help</source><translation>赴灵征战挑战次数，跑完自动领取奖励</translation></message>
 	<message><source>KittyShopConfig</source><translation>猫咪铺子</translation></message>
 	<message><source>kitty_shop_config</source><translation>猫咪铺子</translation></message>
 	<message><source>Kitty Shop Config</source><translation>猫咪铺子</translation></message>
