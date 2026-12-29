@@ -1,5 +1,8 @@
 # This Python file uses the following encoding: utf-8
-# 赴灵征战（限时活动）：流程骨架，待活动界面素材与流程说明后补全
+# 赴灵征战（限时活动）：契灵讨伐挑战循环 + 奖励处理
+from time import sleep
+
+from module.base.timer import Timer
 from module.exception import TaskEnd
 from module.logger import logger
 
@@ -21,15 +24,60 @@ class ScriptTask(GameUi, Battle, BaseActivity, FuLingBattleAssets):
         logger.hr('FuLingBattle', level=1)
         self.get_current_page()
         self.goto_page(page_main)
-        # TODO: 进入赴灵征战活动界面（待素材 I_ENTRY / I_CHECK）
-        # TODO: 挑战循环（次数取自配置 fu_ling_attempts）
-        # TODO: 领取奖励
-        logger.warning('FuLingBattle: 流程待补全（素材未采集），跳过本次运行')
+        # 进入活动主界面
+        if not self.appear(self.I_CHECK):
+            self.ui_click(self.I_ENTRY, stop=self.I_CHECK, interval=3, timeout=30)
+        # 进入契灵讨伐
+        self.ui_click(self.I_TAFA, stop=self.I_CHALLENGE, interval=3, timeout=30)
+        # 挑战循环
+        win_count = 0
+        for i in range(attempts):
+            logger.info(f'FuLingBattle challenge {i + 1}/{attempts}')
+            if not self.start_battle():
+                logger.warning('Cannot enter battle, stop challenge loop')
+                if self.is_in_battle():
+                    logger.info('Battle seems in progress, wait it finish')
+                    strategies, options = self.loadout_from_config(self.get_general_battle_conf())
+                    options['completion'].check_imgs = [self.I_CHALLENGE]
+                    with battle_wait_strategy(**strategies), battle_wait_options(**options):
+                        self.battle_wait()
+                break
+            if self.battle_run():
+                win_count += 1
+                logger.info(f'FuLingBattle win count: {win_count}')
+        # TODO: 次数奖励领取方式待确认（自动发放/点击宝箱），确认后补全
         self.set_next_run(task='FuLingBattle', finish=True, success=True)
         raise TaskEnd('FuLingBattle')
 
     def get_general_battle_conf(self) -> config_general_battle.GeneralBattleConfig:
         return self.config.fu_ling_battle.battle
+
+    def start_battle(self) -> bool:
+        """点击挑战并等待进入战斗"""
+        click_times, max_times = 0, 10
+        timer = Timer(90)
+        timer.start()
+        while 1:
+            self.screenshot()
+            if self.is_in_battle(False):
+                return True
+            if timer.reached() or click_times >= max_times:
+                return False
+            if (self.appear_then_click(self.I_UI_CONFIRM_SAMLL, interval=1) or
+                    self.appear_then_click(self.I_UI_CONFIRM, interval=1)):
+                continue
+            if self.appear(self.I_CHALLENGE, interval=1) and self.appear_then_click(self.I_CHALLENGE, interval=2):
+                click_times += 1
+                logger.info(f'Click challenge, remain times[{max_times - click_times}]')
+                sleep(2)
+
+    def battle_run(self) -> bool:
+        """运行战斗，完成后回到契灵讨伐界面"""
+        strategies, options = self.loadout_from_config(self.get_general_battle_conf())
+        options['completion'].check_imgs = [self.I_CHALLENGE]
+        with battle_wait_strategy(**strategies), battle_wait_options(**options):
+            win = self.battle_wait()
+        return win
 
 
 if __name__ == '__main__':
