@@ -95,7 +95,7 @@ class ActivityShikigamiAssets:
 	O_FIRE = RuleOcr(roi=(1065,573,155,45), area=(1040,550,235,110), mode="Single", method="Default", keyword="挑战", name="fire")
 
 	# 「挑战」按钮素材匹配（当期OCR误读为“地上”，改用素材）
-	I_FIRE = RuleImage(roi_front=(1000,530,260,140), roi_back=(880,470,395,240), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_fire.png")
+	I_FIRE = RuleImage(roi_front=(1134,585,93,69), roi_back=(880,470,395,240), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_fire.png")
 	# 体力的数量检测 
 	O_REMAIN_AP = RuleOcr(roi=(960,27,48,28), area=(959,27,50,29), mode="Digit", method="Default", keyword="", name="remain_ap")
 	# 活动体力的剩余检测 
