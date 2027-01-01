@@ -116,7 +116,7 @@ class ActivityTicketTests(unittest.TestCase):
         task.lock_team = Mock()
         task.ocr_appear = Mock(return_value=visible)
         task.appear_then_click = task.ui_reward_appear_click = Mock(return_value=False)
-        task.appear = Mock(side_effect=lambda rule: rule is task.I_TO_BATTLE_MAIN)
+        task.appear = Mock(side_effect=lambda rule: rule is task.I_TO_BATTLE_MAIN or (rule is task.I_FIRE and visible))
         read = self.mock_ocr(task.O_REMAIN_AP, *counts)
         with patch('module.base.timer.time.time', return_value=100) as clock:
             def frame():
@@ -161,7 +161,7 @@ class ActivityTicketTests(unittest.TestCase):
 
     def test_transient_button_loss_resets_after_battle(self):
         task = self.make_task(Activity, 'ap')
-        task.ocr_appear = Mock(side_effect=[False, True, False, True])
+        task.appear = Mock(side_effect=[False, True, False, True])
         missing = Timer(10)
         with patch('module.base.timer.time.time', side_effect=[100, 101, 200, 201]):
             self.assertFalse(task._challenge_ready(missing))

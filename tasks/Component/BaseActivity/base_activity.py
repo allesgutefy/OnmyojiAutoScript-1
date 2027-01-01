@@ -33,7 +33,7 @@ def _remaining_tickets(text: str, counter: bool) -> int | None:
 class BaseActivity(GeneralBattle):
     def _challenge_ready(self, missing: Timer) -> bool:
         """只累计连续看不到挑战按钮的时间，战斗本身不计入超时。"""
-        if self.ocr_appear(self.O_FIRE):
+        if self.appear(self.I_FIRE):
             missing.clear()
             return True
         if missing.start().reached():
@@ -45,7 +45,7 @@ class BaseActivity(GeneralBattle):
         zero_seen = False
         for _ in range(3):
             if wait_for_fire:
-                if not self.wait_until_appear(self.O_FIRE, wait_time=3):
+                if not self.wait_until_appear(self.I_FIRE, wait_time=3):
                     zero_seen = False
                     continue
             else:
