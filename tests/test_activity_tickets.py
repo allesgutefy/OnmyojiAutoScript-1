@@ -78,6 +78,13 @@ class ActivityTicketTests(unittest.TestCase):
         self.assertEqual(read.call_count, 2)
         task.set_next_run.assert_not_called()
 
+    def test_leading_glyph_noise_still_reads_positive(self):
+        task = self.make_task(Activity, 'ap')
+        read = self.mock_ocr(task.O_REMAIN_AP, '\u769688')
+        self.assertTrue(task.check_tickets_enough())
+        self.assertEqual(read.call_count, 1)
+        task.set_next_run.assert_not_called()
+
     def test_zero_requires_confirmation(self):
         task = self.make_task(Tournament, 'daily_training')
         self.mock_ocr(task.O_REMAIN_AP, '0', '7', '0', '0')

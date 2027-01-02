@@ -27,6 +27,12 @@ def _remaining_tickets(text: str, counter: bool) -> int | None:
             used, total = map(int, match.groups())
             if total > 0 and used <= total:
                 return total - used
+    # 游戏数字字体易让OCR把首位数字误识为汉字（如"皖88"）：正数票数容忍杂字、直接取数字串；
+    # 含"/"的计数格式与零判定仍走上面严格分支，避免误判收工或误读比分。
+    if '/' not in text:
+        match = re.search(r'\d+', text)
+        if match and int(match.group()) > 0:
+            return int(match.group())
     return None
 
 
